@@ -1,16 +1,14 @@
-local configs = require("nvim-treesitter.configs")
+local ts = require("nvim-treesitter")
 
-configs.setup({
-    ensure_installed = {
-        "python",
-        "javascript",
-        "c",
-        "cpp",
-        "bash",
-        "lua",
-        "nix",
-    },
-    sync_install = false;
-    highlight = { enable = true },
-    indent = { enable = false },
-})
+ts.setup {
+    install_dir = vim.fn.stdpath('data') .. '/site'
+}
+
+ts.install {
+    'python',
+    'javascript',
+    'c',
+    'cpp',
+    'bash',
+    'lua'
+}
